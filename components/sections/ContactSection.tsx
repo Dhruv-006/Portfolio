@@ -23,39 +23,50 @@ const getContactIcon = (label: string) => {
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const shriRef = useRef<HTMLHeadingElement>(null);
+  const shriRef = useRef<HTMLDivElement>(null);
+  const bgTextRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (!sectionRef.current || !contentRef.current || !shriRef.current) return;
+      if (!sectionRef.current || !contentRef.current || !shriRef.current || !bgTextRef.current) return;
 
       if (prefersReducedMotion) {
-        gsap.set([...contentRef.current.children, shriRef.current], { opacity: 1, y: 0 });
+        gsap.set([...contentRef.current.children, shriRef.current, bgTextRef.current], { opacity: 1, y: 0 });
         return;
       }
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 60%",
+          start: "top 70%",
         },
       });
 
-      tl.from(contentRef.current.children, {
-        y: 30,
+      // Background Sanskrit fades in slowly
+      tl.from(bgTextRef.current, {
         opacity: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: "power2.out",
+        duration: 3,
+        ease: "power2.inOut",
       });
 
-      tl.from(shriRef.current, {
-        y: -30,
+      // Very slow, calm entrance for content
+      tl.from(contentRef.current.children, {
+        y: 40,
         opacity: 0,
-        duration: 2,
+        duration: 1.5,
+        stagger: 0.3,
+        ease: "power2.out",
+      }, "-=2");
+
+      // The large final Shri appears slowly
+      tl.from(shriRef.current, {
+        y: 30,
+        opacity: 0,
+        scale: 0.95,
+        duration: 2.5,
         ease: "power2.inOut",
-      }, "-=0.5");
+      }, "-=1");
     },
     { scope: sectionRef, dependencies: [prefersReducedMotion] }
   );
@@ -73,6 +84,19 @@ export function ContactSection() {
       ref={sectionRef}
       className="relative w-full min-h-screen bg-[var(--color-paper)] flex flex-col items-center justify-between pt-16 sm:pt-24 pb-24 sm:pb-32 md:pb-40 px-4 sm:px-6 md:px-12 lg:px-24 overflow-hidden border-t border-[var(--color-gold)]/10 paper-texture"
     >
+      {/* Background Sanskrit returning loop */}
+      <div 
+        ref={bgTextRef}
+        className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5 z-0 select-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <span 
+          className="font-display text-[var(--color-ink)] whitespace-nowrap"
+          style={{ fontSize: "clamp(40px, 10vw, 150px)" }}
+        >
+          असतो मा सद्गमय
+        </span>
+      </div>
       <div
         ref={contentRef}
         className="flex flex-col items-center text-center space-y-8 sm:space-y-12 z-10 w-full max-w-4xl"
@@ -101,7 +125,9 @@ export function ContactSection() {
                 href={link.url!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center font-sans text-sm md:text-base uppercase tracking-widest text-[var(--color-ink)] hover:text-[var(--color-saffron)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-saffron)] p-2 min-h-[44px] min-w-[44px]"
+                className="group flex items-center font-sans text-sm md:text-base uppercase tracking-widest text-[var(--color-ink)] hover:text-[var(--color-saffron)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-saffron)] p-2 min-h-[44px] min-w-[44px] magnetic"
+                data-magnetic-strength="0.3"
+                data-magnetic-radius="150"
               >
                 {getContactIcon(link.label)}
                 <span>{link.label}</span>

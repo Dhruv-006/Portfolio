@@ -43,6 +43,7 @@ export function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const modulesRef = useRef<(HTMLDivElement | null)[]>([]);
+  const bgGridRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
@@ -51,7 +52,7 @@ export function SkillsSection() {
       const modules = modulesRef.current.filter((el): el is HTMLDivElement => el !== null);
 
       if (prefersReducedMotion) {
-        gsap.set([headerRef.current, ...modules], { opacity: 1, y: 0 });
+        gsap.set([headerRef.current, ...modules, bgGridRef.current], { opacity: 1, y: 0 });
         return;
       }
 
@@ -62,12 +63,23 @@ export function SkillsSection() {
         },
       });
 
+      // Structural lines emerge
+      if (bgGridRef.current) {
+        gsap.set(bgGridRef.current, { opacity: 0, scale: 0.95 });
+        tl.to(bgGridRef.current, {
+          opacity: 0.05,
+          scale: 1,
+          duration: 1.5,
+          ease: "power2.out",
+        });
+      }
+
       tl.from(headerRef.current, {
         y: 30,
         opacity: 0,
         duration: 0.8,
         ease: "power2.out",
-      });
+      }, "-=1");
 
       tl.from(modules, {
         y: 40,
@@ -84,9 +96,20 @@ export function SkillsSection() {
     <section
       id="skills"
       ref={sectionRef}
-      className="w-full min-h-screen bg-[var(--color-ivory)] text-[var(--color-ink)] py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 flex items-center justify-center border-t border-[var(--color-gold)]/10 paper-texture"
+      className="relative w-full min-h-screen bg-[var(--color-ivory)] text-[var(--color-ink)] py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 flex items-center justify-center border-t border-[var(--color-gold)]/10 paper-texture overflow-hidden"
     >
-      <div className="max-w-7xl w-full flex flex-col space-y-10 sm:space-y-16">
+      {/* Structural System Background */}
+      <div 
+        ref={bgGridRef}
+        className="absolute inset-0 z-0 pointer-events-none opacity-0"
+        style={{
+          backgroundImage: "linear-gradient(to right, var(--color-ink) 1px, transparent 1px), linear-gradient(to bottom, var(--color-ink) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
+          backgroundPosition: "center center",
+        }}
+      />
+      
+      <div className="relative z-10 max-w-7xl w-full flex flex-col space-y-10 sm:space-y-16">
         {/* Section Header */}
         <div ref={headerRef} className="flex flex-col space-y-2">
           <span className="font-display text-[var(--color-saffron)] text-xl sm:text-2xl tracking-wide">
@@ -107,7 +130,9 @@ export function SkillsSection() {
                 ref={(el) => {
                   modulesRef.current[index] = el;
                 }}
-                className="flex flex-col space-y-6 sm:space-y-8 group"
+                className="flex flex-col space-y-6 sm:space-y-8 group magnetic"
+                data-magnetic-strength="0.1"
+                data-magnetic-radius="200"
               >
                 <div className="border-b border-[var(--color-ink)]/10 pb-4 sm:pb-6 transition-colors duration-500 group-hover:border-[var(--color-saffron)]/50">
                   <h3 className="font-display text-3xl sm:text-4xl text-[var(--color-ink)] mb-2">

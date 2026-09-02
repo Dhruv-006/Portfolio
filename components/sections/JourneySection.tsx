@@ -23,39 +23,96 @@ export function JourneySection() {
         return;
       }
 
-      const tl = gsap.timeline({
+      // 1. Initial reveal (header and base setup)
+      gsap.from(headerRef.current, {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 75%",
         },
-      });
-
-      // Reveal header
-      tl.from(headerRef.current, {
         y: 40,
         opacity: 0,
         duration: 0.8,
         ease: "power3.out",
       });
 
-      // Draw timeline line (horizontal on desktop, vertical on mobile)
-      tl.from(lineRef.current, {
-        scaleX: 0, // for horizontal (we'll also handle vertical in css layout, but gsap handles the transform origin)
-        scaleY: 0,
-        opacity: 0,
-        duration: 1.2,
-        ease: "power2.inOut",
-        transformOrigin: "left top",
-      }, "-=0.4");
+      // Reset items state
+      gsap.set(items, { opacity: 0.3, y: 20 });
+      gsap.set(lineRef.current, { scaleX: 0, scaleY: 0, transformOrigin: "left top" });
 
-      // Reveal milestones
-      tl.from(items, {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
-      }, "-=0.8");
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        // Desktop scrub timeline
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 40%",
+            end: "bottom 80%",
+            scrub: 1,
+          },
+        });
+
+        // Line progressively reveals horizontally
+        tl.to(lineRef.current, {
+          scaleX: 1,
+          ease: "none",
+          duration: items.length,
+        }, 0);
+
+        // Highlight items sequentially
+        items.forEach((item, i) => {
+          tl.to(item, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+          }, i);
+          
+          // Fade out slightly after passing, unless it's the last item
+          if (i < items.length - 1) {
+            tl.to(item, {
+              opacity: 0.5,
+              duration: 0.5,
+              ease: "power2.in",
+            }, i + 1);
+          }
+        });
+      });
+
+      mm.add("(max-width: 767px)", () => {
+        // Mobile scrub timeline
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 60%",
+            end: "bottom 90%",
+            scrub: 1,
+          },
+        });
+
+        // Line progressively reveals vertically
+        tl.to(lineRef.current, {
+          scaleY: 1,
+          ease: "none",
+          duration: items.length,
+        }, 0);
+
+        items.forEach((item, i) => {
+          tl.to(item, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+          }, i);
+          
+          if (i < items.length - 1) {
+            tl.to(item, {
+              opacity: 0.5,
+              duration: 0.5,
+              ease: "power2.in",
+            }, i + 1);
+          }
+        });
+      });
     },
     { scope: sectionRef, dependencies: [prefersReducedMotion] }
   );
@@ -87,7 +144,7 @@ export function JourneySection() {
           />
 
           {/* Timeline Items — vertical stack on mobile, horizontal grid on desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 sm:gap-10 md:gap-6 pl-10 sm:pl-8 md:pl-0">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 sm:gap-10 md:gap-8 lg:gap-12 pl-10 sm:pl-8 md:pl-0">
             {journey
               .sort((a, b) => a.order - b.order)
               .map((item, index) => {
@@ -111,7 +168,7 @@ export function JourneySection() {
                       <span className="font-sans text-xs tracking-widest text-[var(--color-muted)] uppercase">
                         {formattedNumber}
                       </span>
-                      <h3 className={`font-display text-lg sm:text-xl md:text-2xl leading-tight ${isCurrent ? 'text-[var(--color-ink)]' : 'text-[var(--color-ink)]/80'}`}>
+                      <h3 className="font-display text-lg sm:text-xl md:text-2xl leading-tight text-[var(--color-ink)]">
                         {item.title}
                       </h3>
                     </div>
@@ -120,7 +177,7 @@ export function JourneySection() {
                       <span className="font-sans text-xs sm:text-sm tracking-widest text-[var(--color-saffron)] uppercase">
                         {item.period}
                       </span>
-                      <p className={`font-sans text-sm md:text-base leading-relaxed ${isCurrent ? 'text-[var(--color-ink)] font-medium' : 'text-[var(--color-muted)]'}`}>
+                      <p className="font-sans text-sm md:text-base leading-relaxed text-[var(--color-ink)] font-medium">
                         {item.description}
                       </p>
                     </div>

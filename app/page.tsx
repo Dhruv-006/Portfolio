@@ -13,7 +13,7 @@ export default function Home() {
     <div id="top" className="flex flex-col min-h-screen bg-[var(--color-ivory)]">
       <Navigation />
       
-      <main className="flex flex-col flex-grow">
+      <main className="flex-grow block">
         <OpeningScene />
         <AboutSection />
         <SkillsSection />

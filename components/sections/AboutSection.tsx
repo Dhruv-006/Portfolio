@@ -97,11 +97,12 @@ export function AboutSection() {
         {/* Right Column: Media / Portrait */}
         <div ref={rightColRef} className="md:col-span-5 xl:col-span-6 flex justify-center md:justify-end lg:translate-x-12">
           <div
+            id="about-portrait-target"
             className="relative w-full max-w-[280px] sm:max-w-[350px] md:max-w-[450px] lg:max-w-[500px] flex items-center justify-center p-6 sm:p-8 lg:p-12"
           >
             {/* Soft Glowing Aura */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square bg-[var(--color-saffron)]/15 blur-[60px] rounded-full -z-10 pointer-events-none" />
-            
+
             {/* Minimalist Offset Wireframes */}
             <div className="absolute top-4 sm:top-6 md:top-10 left-4 sm:left-6 md:left-10 w-full h-full border-[1.5px] border-[var(--color-gold)]/30 -z-10 pointer-events-none" />
             <div className="absolute -top-3 sm:-top-4 md:-top-6 -left-3 sm:-left-4 md:-left-6 w-full h-full border-[1.5px] border-[var(--color-ink)]/10 -z-10 pointer-events-none" />
@@ -109,6 +110,7 @@ export function AboutSection() {
             {profile.cutoutSrc || profile.portraitSrc ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
+                id="about-portrait-image"
                 src={profile.cutoutSrc || profile.portraitSrc || ""}
                 alt={`Portrait of ${profile.name}`}
                 className="w-full h-auto object-contain mix-blend-multiply relative z-10 brightness-[1.08] contrast-[1.12]"

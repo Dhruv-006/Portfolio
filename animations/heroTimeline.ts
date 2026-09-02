@@ -1,7 +1,8 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { Flip } from "gsap/Flip";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, Flip);
 
 export interface HeroRefs {
   container: HTMLElement;
@@ -11,6 +12,7 @@ export interface HeroRefs {
   identityName: HTMLElement;
   identityRole: HTMLElement;
   identityTagline: HTMLElement;
+  grid: HTMLElement;
 }
 
 export function createHeroTimeline(
@@ -25,6 +27,7 @@ export function createHeroTimeline(
     identityName,
     identityRole,
     identityTagline,
+    grid,
   } = refs;
 
   const mm = gsap.matchMedia();
@@ -33,32 +36,30 @@ export function createHeroTimeline(
     isMobile: "(max-width: 768px)",
     isDesktop: "(min-width: 769px)"
   }, (context) => {
-    const { isMobile } = context.conditions as { isMobile: boolean };
+    const { isMobile, isDesktop } = context.conditions as { isMobile: boolean, isDesktop: boolean };
 
     if (prefersReducedMotion) {
       // Reduced motion fallback
       const tl = gsap.timeline();
-      gsap.set([portrait, identityName, identityRole, identityTagline], { 
+      gsap.set([portrait, identityName, identityRole, identityTagline], {
         opacity: 0,
         y: 20
       });
       gsap.set(shri, { opacity: 0.2, scale: isMobile ? 0.8 : 0.5, y: isMobile ? -100 : 0 });
       gsap.set(sanskritFragments, { opacity: 0 });
 
-      tl.to(portrait, { opacity: 1, y: 0, duration: 1, ease: "power2.out" })
-        .to([identityName, identityRole, identityTagline], { 
-          opacity: 1, 
-          y: 0, 
-          duration: 0.8, 
-          stagger: 0.2, 
-          ease: "power2.out" 
-        }, "-=0.5");
+      tl.to([portrait, identityName, identityRole, identityTagline], {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out"
+      });
 
       return;
     }
 
-    const scrollEnd = isMobile ? "+=120%" : "+=300%";
-    const initialBlur = isMobile ? "blur(6px)" : "blur(12px)";
+    const scrollEnd = isMobile ? "+=150%" : "+=300%";
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -71,95 +72,104 @@ export function createHeroTimeline(
       },
     });
 
-    gsap.set(portrait, { 
-      opacity: 0, 
-      scale: 1.1,
-      filter: initialBlur,
-      clipPath: "inset(100% 0% 0% 0%)"
+    // The portrait container stays in place, hidden by clip-path
+    gsap.set(portrait, {
+      opacity: 1,
+      clipPath: "inset(100% 0 0 0)",
+      willChange: "clip-path"
     });
     
+    // Slight scale effect on the image during reveal
+    const portraitImg = portrait.querySelector("img");
+    if (portraitImg) {
+      gsap.set(portraitImg, {
+        scale: 1.2,
+        willChange: "transform"
+      });
+    }
+
     gsap.set([identityName, identityRole, identityTagline], {
       opacity: 0,
       y: 30
     });
 
+    // 1. Shri begins scaling and moving up
     tl.to(shri, {
-      scale: 0.85,
-      duration: 2,
-      ease: "none"
-    });
+      scale: isMobile ? 0.4 : 0.5,
+      y: isMobile ? -150 : -80,
+      opacity: 0.1,
+      duration: 3,
+      ease: "power2.inOut"
+    }, 0);
 
-    tl.to(shri, {
-      scale: isMobile ? 0.35 : 0.45,
-      y: isMobile ? -120 : 0,
-      opacity: 0.3,
-      duration: 2,
-      ease: "power1.inOut"
-    }, ">");
+    // 2. Sanskrit glyphs separate into visual fragments (geometric behavior)
+    sanskritFragments.forEach((fragment) => {
+      // Randomize movement for a fragmented, computational feel
+      const dirX = (Math.random() - 0.5) * (isMobile ? 100 : 300);
+      const dirY = (Math.random() - 0.5) * (isMobile ? 100 : 300);
+      const rot = (Math.random() - 0.5) * 90;
 
-    sanskritFragments.forEach((fragment, index) => {
-      const direction = index % 2 === 0 ? 1 : -1;
-      const distance = isMobile ? 40 : 100;
       tl.to(fragment, {
-        x: distance * direction,
-        opacity: 0.2,
-        duration: 4,
-        ease: "none"
-      }, "<");
+        x: dirX,
+        y: dirY,
+        rotation: rot,
+        opacity: 0,
+        scale: 0.5,
+        duration: 2.5,
+        ease: "power3.inOut"
+      }, 0);
     });
 
-    tl.to(portrait, {
-      opacity: 1,
+    // 3. Particles organize into a subtle computational grid
+    tl.to(grid, {
+      opacity: 0.05,
       scale: 1,
-      filter: "blur(0px)",
-      clipPath: "inset(0% 0% 0% 0%)",
       duration: 2,
       ease: "power2.out"
-    }, ">");
+    }, 1.5);
 
-    tl.to(shri, {
-      y: isMobile ? -180 : -100,
-      opacity: 0.1,
-      duration: 2,
-      ease: "power2.inOut"
-    }, ">");
+    // 5. Personal information and Portrait emerge
+    const staggerDuration = 1.5;
 
-    if (!isMobile) {
-      tl.to(portrait, {
-        x: "10vw",
-        duration: 2,
-        ease: "power2.inOut"
-      }, "<");
-    } else {
-      tl.to(portrait, {
-        y: "-15%",
-        duration: 2,
-        ease: "power2.inOut"
-      }, "<");
+    // Container reveals from bottom to top using clip-path
+    tl.to(portrait, {
+      clipPath: "inset(0% 0 0 0)",
+      duration: staggerDuration * 2,
+      ease: "power2.out"
+    }, 3);
+
+    // Image scales down to normal size as it reveals
+    if (portraitImg) {
+      tl.to(portraitImg, {
+        scale: 1,
+        duration: staggerDuration * 2,
+        ease: "power2.out"
+      }, 3);
     }
 
-    const staggerDuration = 1.5;
     tl.to(identityName, {
       opacity: 1,
       y: 0,
       duration: staggerDuration,
-      ease: "power2.out"
-    }, ">")
-    .to(identityRole, {
-      opacity: 1,
-      y: 0,
-      duration: staggerDuration,
-      ease: "power2.out"
-    }, ">-0.8")
-    .to(identityTagline, {
-      opacity: 1,
-      y: 0,
-      duration: staggerDuration,
-      ease: "power2.out"
-    }, ">-0.8");
+      ease: "power3.out"
+    }, 3.5)
+      .to(identityRole, {
+        opacity: 1,
+        y: 0,
+        duration: staggerDuration,
+        ease: "power3.out"
+      }, 4)
+      .to(identityTagline, {
+        opacity: 1,
+        y: 0,
+        duration: staggerDuration,
+        ease: "power3.out"
+      }, 4.5);
 
+    // Pad end of animation so there's a short pause before next section
     tl.to({}, { duration: 0.5 });
+
   });
-  
+
   return mm;
 }
