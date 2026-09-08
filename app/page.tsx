@@ -1,30 +1,25 @@
 import { Navigation } from "@/components/layout/Navigation";
-import { OpeningScene } from "@/components/hero/OpeningScene";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { SkillsSection } from "@/components/sections/SkillsSection";
+import { Footer } from "@/components/layout/Footer";
+import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { JourneySection } from "@/components/sections/JourneySection";
-import { PhilosophySection } from "@/components/sections/PhilosophySection";
-import { FutureSection } from "@/components/sections/FutureSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function Home() {
   return (
-    <div id="top" className="flex flex-col min-h-screen bg-[var(--color-ivory)]">
+    <div className="flex flex-col min-h-screen">
       <Navigation />
-      
-      <main className="flex-grow block">
-        <OpeningScene />
-        <AboutSection />
-        <SkillsSection />
+
+      <main className="flex-grow">
+        <HeroSection />
         <ProjectsSection />
-        <JourneySection />
-        <PhilosophySection />
-        <FutureSection />
+        <AboutSection />
+        <ExperienceSection />
         <ContactSection />
       </main>
+
+      <Footer />
     </div>
   );
 }
-
-

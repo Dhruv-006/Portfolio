@@ -1,7 +1,6 @@
 import { profile } from "@/data/profile";
-import { journey } from "@/data/journey";
+import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
-import { skills } from "@/data/skills";
 import { PrintButton } from "@/components/resume/PrintButton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -71,12 +70,13 @@ export default function ResumePage() {
             Experience & Education
           </h2>
           <div className="space-y-8">
-            {journey
+            {experience
               .sort((a, b) => a.order - b.order)
               .map((item) => (
               <div key={item.id} className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-2">
                 <div className="flex-1">
                   <h3 className="font-sans text-xl font-medium">{item.title}</h3>
+                  <p className="font-sans text-xs uppercase tracking-wider text-[var(--color-muted)] mt-0.5">{item.organization}</p>
                   <p className="font-sans text-base font-light opacity-80 print:opacity-100 print:text-sm mt-2 max-w-2xl">
                     {item.description}
                   </p>
@@ -133,16 +133,14 @@ export default function ResumePage() {
           <h2 className="font-display text-2xl uppercase tracking-wider mb-6 border-b border-[var(--color-ink)]/20 print:border-black/20 pb-2">
             Skills
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 print:grid-cols-3">
-            {skills
-              .sort((a, b) => a.order - b.order)
-              .map((group) => (
-              <div key={group.id}>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 print:grid-cols-4">
+            {profile.skillCategories.map((category: { label: string; skills: string[] }) => (
+              <div key={category.label}>
                 <h3 className="font-sans text-sm uppercase tracking-widest opacity-60 print:opacity-100 mb-3">
-                  {group.englishLabel}
+                  {category.label}
                 </h3>
                 <ul className="flex flex-col space-y-2">
-                  {group.skills.map((skill, idx) => (
+                  {category.skills.map((skill: string, idx: number) => (
                     <li key={idx} className="font-sans text-base font-light print:text-sm">
                       {skill}
                     </li>

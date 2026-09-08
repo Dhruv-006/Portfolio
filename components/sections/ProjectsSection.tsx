@@ -4,13 +4,23 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { projects } from "@/data/projects";
-import { ProjectScene } from "@/components/projects/ProjectScene";
+import { FeaturedProjectCard } from "@/components/projects/FeaturedProjectCard";
+import { SecondaryProjectCard } from "@/components/projects/SecondaryProjectCard";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const secondaryHeaderRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const featuredProjects = projects
+    .filter((p) => p.featured)
+    .sort((a, b) => a.order - b.order);
+
+  const secondaryProjects = projects
+    .filter((p) => !p.featured)
+    .sort((a, b) => a.order - b.order);
 
   useGSAP(
     () => {
@@ -18,6 +28,8 @@ export function ProjectsSection() {
 
       if (prefersReducedMotion) {
         gsap.set(headerRef.current, { opacity: 1, y: 0 });
+        if (secondaryHeaderRef.current)
+          gsap.set(secondaryHeaderRef.current, { opacity: 1, y: 0 });
         return;
       }
 
@@ -26,45 +38,72 @@ export function ProjectsSection() {
           trigger: sectionRef.current,
           start: "top 75%",
         },
-        y: 40,
+        y: 30,
         opacity: 0,
-        duration: 1,
+        duration: 0.8,
         ease: "power3.out",
       });
+
+      if (secondaryHeaderRef.current) {
+        gsap.from(secondaryHeaderRef.current, {
+          scrollTrigger: {
+            trigger: secondaryHeaderRef.current,
+            start: "top 85%",
+          },
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+        });
+      }
     },
     { scope: sectionRef, dependencies: [prefersReducedMotion] }
   );
 
   return (
     <section
-      id="projects"
+      id="work"
       ref={sectionRef}
-      className="w-full min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 flex items-center justify-center border-t border-[var(--color-gold)]/10 paper-texture"
+      className="w-full bg-[var(--color-bg)] section-gap"
     >
-      <div className="max-w-7xl w-full flex flex-col space-y-10 sm:space-y-16">
+      <div className="container-wide">
         {/* Section Header */}
-        <div ref={headerRef} className="flex flex-col space-y-2">
-          <span className="font-display text-[var(--color-saffron)] text-xl sm:text-2xl tracking-wide">
-            सृजन <span className="font-sans text-lg sm:text-xl opacity-70 tracking-normal">(Projects)</span>
-          </span>
-          <span className="font-sans text-xs tracking-[0.2em] uppercase text-[var(--color-muted)]">
-            04 / 08 — Selected Works
-          </span>
+        <div ref={headerRef} className="mb-10 md:mb-16">
+          <h2 className="text-display-lg text-[var(--color-ink)] mb-3">
+            Selected Work
+          </h2>
+          <p className="text-body-lg text-[var(--color-ink-secondary)] font-light">
+            A few products I&apos;ve designed and built.
+          </p>
         </div>
 
-        {/* Projects List */}
+        {/* Featured Projects */}
         <div className="flex flex-col">
-          {projects
-            .sort((a, b) => a.order - b.order)
-            .map((project, index) => (
-              <ProjectScene 
-                key={project.id} 
-                project={project} 
-                index={index} 
-                total={projects.length} 
-              />
-            ))}
+          {featuredProjects.map((project, index) => (
+            <FeaturedProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+            />
+          ))}
         </div>
+
+        {/* Secondary Projects */}
+        {secondaryProjects.length > 0 && (
+          <div className="mt-14 md:mt-20">
+            <div ref={secondaryHeaderRef} className="mb-8 md:mb-12">
+              <h3 className="text-heading text-[var(--color-ink)] mb-2">
+                Other Work
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+              {secondaryProjects.map((project) => (
+                <SecondaryProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

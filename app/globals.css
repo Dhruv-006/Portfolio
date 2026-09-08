@@ -1,23 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F7F4EC;
-  --color-paper: #FFFCF5;
-  --color-ink: #171512;
-  --color-muted: #6F6A61;
-  --color-saffron: #C87532;
-  --color-maroon: #6E2525;
-  --color-gold: #B08A45;
-  --color-night: #11100E;
-  --color-night-soft: #1B1916;
-  --color-night-text: #F4F0E7;
+  /* === Color System === */
+  /* Light mode */
+  --color-bg: #FAF8F4;
+  --color-bg-alt: #F3F0E8;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A1816;
+  --color-ink-secondary: #5C5750;
+  --color-ink-muted: #8A847B;
+  --color-accent: #C17028;
+  --color-accent-hover: #A85E20;
+  --color-border: #E5E1D8;
+  --color-border-strong: #D0CBC0;
 
+  /* Dark sections */
+  --color-night: #111110;
+  --color-night-soft: #1A1918;
+  --color-night-text: #F0ECE3;
+  --color-night-muted: #8A857C;
+  --color-night-border: #2A2826;
+
+  /* Legacy aliases (kept for components not yet migrated) */
+  --color-ivory: #FAF8F4;
+  --color-paper: #FAF8F4;
+  --color-muted: #5C5750;
+  --color-saffron: #C17028;
+  --color-gold: #B08A45;
+  --color-maroon: #6E2525;
+
+  /* === Typography === */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-noto-serif-devanagari), ui-serif, Georgia, serif;
+  --font-display: var(--font-playfair-display), ui-serif, Georgia, serif;
+  --font-devanagari: var(--font-noto-serif-devanagari), ui-serif, serif;
 }
 
 :root {
-  --background: var(--color-ivory);
+  --background: var(--color-bg);
   --foreground: var(--color-ink);
 }
 
@@ -32,11 +51,11 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-saffron);
-  color: var(--color-paper);
+  background-color: var(--color-accent);
+  color: white;
 }
 
-/* Reduced Motion fallback globally if needed, though Lenis will handle smooth scroll */
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
@@ -51,9 +70,95 @@ body {
   }
 }
 
-/* ===== RESPONSIVE UTILITIES ===== */
+/* ===== TYPOGRAPHY SCALE ===== */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+.text-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+}
+.text-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.text-caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.text-mono {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
 
-/* Safe viewport height: uses svh where supported, falls back to vh */
+/* ===== LAYOUT ===== */
+.container-wide {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 640px) {
+  .container-wide {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Section spacing */
+.section-gap {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+@media (min-width: 768px) {
+  .section-gap {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-gap {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
 .h-screen-safe {
   height: 100vh;
 }
@@ -63,42 +168,23 @@ body {
   }
 }
 
-/* Touch-device hover guard: elements with this class only show on hover-capable devices */
+/* Touch-device hover guard */
 @media (hover: none) {
   .hover-only {
     display: none !important;
   }
 }
 
-/* On touch devices, disable hover-triggered visual changes for interactive elements */
 @media (hover: none) and (pointer: coarse) {
   .touch-show {
     opacity: 1 !important;
   }
-  /* Prevent HoverWord English text from disappearing on touch devices */
-  .hover-word-eng {
-    opacity: 1 !important;
-  }
-  /* Show project title underline on touch (no hover needed) */
-  .touch-underline {
-    transform: translateX(0) !important;
-  }
 }
 
-/* Subtle Paper Texture (SVG Noise) */
-.paper-texture {
-  position: relative;
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+  margin: 0;
 }
-.paper-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.25;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
