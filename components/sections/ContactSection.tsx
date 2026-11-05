@@ -3,10 +3,13 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import { profile } from "@/data/profile";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { Mail } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -25,12 +28,13 @@ export function ContactSection() {
       gsap.from(contentRef.current.children, {
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 70%",
+          start: "top 90%",
+          once: true,
         },
-        y: 40,
+        y: 30,
         opacity: 0,
-        duration: 1,
-        stagger: 0.2,
+        duration: 0.8,
+        stagger: 0.15,
         ease: "power2.out",
       });
     },

@@ -26,16 +26,16 @@ const playfairDisplay = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhruvtapaniya.com"), // [DOMAIN TO CONFIRM]
-  title: "Dhruv Tapaniya — Mobile & AI Developer",
+  title: "Dhruv Tapaniya — Aspiring AI/ML Engineer",
   description:
-    "Portfolio of Dhruv Tapaniya, a Computer Engineering student building mobile applications and AI-powered products.",
+    "Portfolio of Dhruv Tapaniya, an Aspiring AI/ML Engineer and Computer Engineering student building intelligent solutions with Artificial Intelligence, Machine Learning & Python.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Dhruv Tapaniya — Mobile & AI Developer",
+    title: "Dhruv Tapaniya — Aspiring AI/ML Engineer",
     description:
-      "Portfolio of Dhruv Tapaniya, a Computer Engineering student building mobile applications and AI-powered products.",
+      "Portfolio of Dhruv Tapaniya, an Aspiring AI/ML Engineer and Computer Engineering student building intelligent solutions with Artificial Intelligence, Machine Learning & Python.",
     url: "https://dhruvtapaniya.com", // [DOMAIN TO CONFIRM]
     siteName: "Dhruv Tapaniya",
     images: [
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dhruv Tapaniya — Mobile & AI Developer",
+    title: "Dhruv Tapaniya — Aspiring AI/ML Engineer",
     description:
-      "Portfolio of Dhruv Tapaniya, a Computer Engineering student building mobile applications and AI-powered products.",
+      "Portfolio of Dhruv Tapaniya, an Aspiring AI/ML Engineer and Computer Engineering student building intelligent solutions with Artificial Intelligence, Machine Learning & Python.",
     images: ["/og-image.jpg"], // [OG IMAGE REQUIRED]
   },
 };
@@ -67,8 +67,20 @@ export default function RootLayout({
     "@type": "Person",
     name: "Dhruv Tapaniya",
     url: "https://dhruvtapaniya.com", // [DOMAIN TO CONFIRM]
-    jobTitle: "Computer Engineering Student",
-    knowsAbout: ["Flutter", "Firebase", "Python", "AI", "Mobile Development"],
+    jobTitle: "Aspiring AI/ML Engineer",
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Python",
+      "Natural Language Processing",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Data Analysis",
+      "SQL",
+      "Software Development",
+      "Flutter",
+    ],
   };
 
   return (

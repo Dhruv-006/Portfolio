@@ -13,7 +13,7 @@ export function Footer() {
               Dhruv Tapaniya
             </span>
             <span className="font-sans text-xs text-[var(--color-ink-muted)]">
-              Building mobile &amp; AI products.
+              Building Intelligent Solutions with AI &amp; ML.
             </span>
           </div>
 

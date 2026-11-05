@@ -77,6 +77,35 @@ export function SecondaryProjectCard({ project }: SecondaryProjectCardProps) {
             </span>
           ))}
         </div>
+
+        {project.liveUrl && (
+          <div className="pt-2">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-sans text-xs font-medium text-[var(--color-ink)] bg-transparent border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-alt)] px-3.5 py-1.5 rounded-md transition-all duration-300 hover:[&>svg]:translate-x-1 cursor-pointer w-fit"
+            >
+              <span>Live Demo</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                className="transform group-hover/btn:translate-x-1 transition-transform duration-300"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 6H10M10 6L7 3M10 6L7 9"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        )}
       </div>
     </article>
   );

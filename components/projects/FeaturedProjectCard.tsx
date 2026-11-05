@@ -178,15 +178,15 @@ export function FeaturedProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-sans text-sm text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors duration-300 group/link"
+                className="inline-flex items-center gap-2 font-sans text-sm font-medium text-[var(--color-ink)] bg-transparent border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-alt)] px-4 py-2 rounded-md transition-all duration-300 hover:[&>svg]:translate-x-1 cursor-pointer w-fit"
               >
-                Live Demo
+                <span>Live Demo</span>
                 <svg
                   width="14"
                   height="14"
                   viewBox="0 0 12 12"
                   fill="none"
-                  className="transform group-hover/link:translate-x-0.5 transition-transform"
+                  className="transform group-hover/btn:translate-x-1 transition-transform duration-300"
                   aria-hidden="true"
                 >
                   <path

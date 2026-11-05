@@ -39,6 +39,9 @@ export default function LenisProvider({
       ...(isTouch ? { syncTouch: true } : {}),
     });
 
+    // Expose lenis instance globally for smooth anchor navigation
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     // Store the raf callback so we can properly remove it
@@ -51,11 +54,22 @@ export default function LenisProvider({
     // Refresh ScrollTrigger on resize and orientation change
     window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("orientationchange", handleResize, { passive: true });
+    window.addEventListener("load", handleResize);
+
+    // Staggered refreshes to accommodate image loading / font hydration
+    const timer1 = setTimeout(handleResize, 300);
+    const timer2 = setTimeout(handleResize, 1000);
+    const timer3 = setTimeout(handleResize, 2500);
 
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("orientationchange", handleResize);
+      window.removeEventListener("load", handleResize);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
       gsap.ticker.remove(rafCallback);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, [prefersReducedMotion, handleResize]);

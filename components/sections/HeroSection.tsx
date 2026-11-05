@@ -206,7 +206,7 @@ export function HeroSection() {
             ref={statementRef}
             className="font-sans text-xl sm:text-2xl md:text-[1.75rem] text-[var(--color-ink)] font-light leading-[1.3] mb-5 max-w-md"
           >
-            I build <span className="font-medium text-[var(--color-ink)]">mobile &amp; AI-powered</span> products.
+            Aspiring <span className="font-medium text-[var(--color-ink)]">AI/ML Engineer</span>
           </p>
 
           {/* Supporting text */}
@@ -214,7 +214,7 @@ export function HeroSection() {
             ref={supportRef}
             className="text-body-lg text-[var(--color-ink-muted)] font-light max-w-[420px] leading-relaxed mb-8 md:mb-10"
           >
-            Computer Engineering student building practical mobile applications and AI-powered products.
+            Building Intelligent Solutions with Artificial Intelligence, Machine Learning &amp; Python.
           </p>
 
           {/* CTAs */}
@@ -360,7 +360,7 @@ export function HeroSection() {
                 Computer Engineering
               </span>
               <span className="font-sans text-[8.5px] font-medium tracking-[0.15em] uppercase text-[var(--color-ink-muted)]">
-                Mobile · AI · Software
+                AI/ML · Python · Software
               </span>
             </div>
           </div>
