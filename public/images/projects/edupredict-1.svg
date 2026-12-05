@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F7F8FA"/>
+  <text x="400" y="280" font-family="system-ui, sans-serif" font-size="24" fill="#98A2B3" text-anchor="middle">EduPredict Screenshot</text>
+  <text x="400" y="320" font-family="system-ui, sans-serif" font-size="16" fill="#D0D5DD" text-anchor="middle">Add screenshot: public/images/projects/edupredict-1.jpg</text>
+  <rect x="250" y="350" width="300" height="2" fill="#E4E7EC"/>
+</svg>
